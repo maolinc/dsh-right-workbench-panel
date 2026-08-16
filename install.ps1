@@ -1,5 +1,9 @@
 # DeepSeek Harness Workbench Panel 安装脚本
 # 自动安装插件到 DSH 插件目录
+#
+# ⚠️ 已废弃：DSH 不存在 ~/.dsh/plugins/ 自动扫描目录，本脚本复制出的文件
+# 不会被 DSH 加载。正确用法见 README「安装」与 docs/dynamic-loading.md
+# （让会话 agent 通过 cordis_define / cordis_run 动态加载）。
 
 $ErrorActionPreference = "Stop"
 

@@ -40,35 +40,36 @@
 
 ## 📦 安装
 
-### 方法 1：DSH 插件目录（推荐）
+> ⚠️ **重要**：本仓库不是"克隆后复制到某个目录即可生效"的静态插件包。
+> `src/host.js` 与 `src/client.js` 是 DSH 动态 Cordis 插件（`cordis_define`）的**函数体源码**，
+> 不是 npm 入口模块；DSH 也**不存在** `~/.dsh/plugins/` 自动扫描目录（旧版 README 的方法 1/2 无效，已删除）。
+> 目前唯一可用的加载方式是让会话中的 agent 通过动态插件系统定义并运行。
 
-```bash
-# 找到 DSH 插件目录
-# Windows
-cd %USERPROFILE%\.dsh\plugins\
+### 方法 1：让当前会话的 agent 加载（推荐）
 
-# macOS/Linux
-cd ~/.dsh/plugins/
+1. 克隆或复制本仓库到本地，例如 `D:\workspace\dsh-right-workbench-panel`
+2. 在 DSH Web GUI 的会话中直接告诉 agent：
 
-# 克隆仓库
-git clone https://github.com/YOUR_USERNAME/dsh-workbench-panel.git
+   ```
+   请用 cordis_define 加载 dsh-right-workbench-panel 插件：
+   代码在 <仓库路径>/src/host.js（host 端）和 <仓库路径>/src/client.js（client 端）
+   ```
 
-# 重启 DSH 或刷新 Web GUI
-```
+3. agent 会用这两个文件的内容定义插件并激活，右侧面板随即出现
 
-### 方法 2：手动安装
+### 方法 2：手动调用 cordis 工具
 
-1. 下载最新 Release
-2. 解压到 DSH 插件目录
-3. 重启 DSH
+如果当前会话暴露了 `cordis_define` / `cordis_run` 工具，也可以自己操作：
 
-### 方法 3：动态加载（临时）
+1. 复制 `src/host.js` 的完整内容作为 `code.host`
+2. 复制 `src/client.js` 的完整内容作为 `code.client`
+3. 调用 `cordis_run` 激活返回的 `pluginId` / `packageId`
 
-在当前会话中使用 Cordis 动态插件系统：
+完整说明见 [docs/dynamic-loading.md](docs/dynamic-loading.md)。
 
-```javascript
-// 见 docs/dynamic-loading.md
-```
+> ⚠️ **注意**：动态插件只存在于当前 DSH 进程，**重启后失效**，需要重新加载。
+> 若需要长期安装，应把本仓库改造成标准静态插件包（npm 包 + Client bundle + 在
+> profile 的 `cordis.patch.yml` / `cordis.yml` 中加入 loader 行），本仓库暂未提供该形态。
 
 ## 🚀 使用
 

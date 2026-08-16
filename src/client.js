@@ -1,4 +1,4 @@
-﻿return {
+return {
   inject: ['timer'],
   apply(ctx) {
     const slots = ctx.get('slots')
@@ -25,7 +25,7 @@
       '.wb-bar{display:flex;align-items:center;gap:6px;padding:6px 8px;border-bottom:1px solid var(--dsw-alias-border-l1)}.wb-btn{border:1px solid var(--dsw-alias-border-l1);background:var(--dsw-alias-bg-layer-1);color:var(--dsw-alias-label-secondary);border-radius:6px;padding:3px 8px;cursor:pointer;font-size:12px}.wb-btn:disabled{opacity:.4;cursor:default}.wb-btn:hover:not(:disabled){color:var(--dsw-alias-label-primary);border-color:var(--dsw-alias-border-l2)}.wb-path2{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}',
       '.wb-chat,.wb-browser,.wb-term{flex:1;min-height:0;display:flex;flex-direction:column}.wb-chatview{flex:1;min-height:0;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:12px}.wb-msg{display:flex;flex-direction:column;gap:4px;max-width:88%}.wb-msg.user{align-self:flex-end}.wb-msg.assistant{align-self:flex-start}.wb-msgrole{font-size:10px;color:var(--dsw-alias-label-secondary);padding:0 4px}.wb-msgbody{white-space:pre-wrap;word-break:break-word;line-height:1.55;padding:8px 10px;border-radius:8px;background:var(--dsw-alias-bg-layer-1)}.wb-msg.user .wb-msgbody{background:var(--dsw-alias-bg-layer-2)}.wb-chattyping{align-self:flex-start;padding:8px 10px;background:var(--dsw-alias-bg-layer-1);border-radius:8px;color:var(--dsw-alias-label-secondary)}.wb-chatinputbar{display:flex;align-items:flex-end;gap:7px;padding:8px;border-top:1px solid var(--dsw-alias-border-l1)}.wb-chatinput{flex:1;min-width:0;min-height:36px;max-height:120px;resize:vertical;box-sizing:border-box;border:1px solid var(--dsw-alias-border-l1);border-radius:8px;background:var(--dsw-alias-bg-base);color:var(--dsw-alias-label-primary);padding:8px;font-family:inherit;font-size:12px;line-height:1.4;outline:none}.wb-send{border:0;border-radius:50%;width:34px;height:34px;background:var(--dsw-alias-label-primary);color:var(--dsw-alias-bg-base);cursor:pointer;font-size:15px}.wb-send:disabled{opacity:.35;cursor:default}',
       '.wb-termview{flex:1;min-height:0;overflow:auto;margin:0;padding:8px 10px;background:var(--dsw-alias-bg-layer-1);font:12px/1.45 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre-wrap;word-break:break-all}.wb-termbar{display:flex;align-items:center;gap:6px;padding:6px 8px;border-top:1px solid var(--dsw-alias-border-l1)}.wb-prompt{color:var(--dsw-alias-brand-primary);font-weight:700}.wb-terminput,.wb-url{flex:1;min-width:0;border:1px solid var(--dsw-alias-border-l1);border-radius:7px;background:var(--dsw-alias-bg-base);color:var(--dsw-alias-label-primary);padding:5px 8px;outline:none}.wb-frame{flex:1;min-height:0;border:0;background:#fff}.wb-openbtn{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;box-sizing:border-box;border:0;background:transparent;color:var(--dsw-alias-label-secondary);border-radius:50%;padding:0;cursor:pointer}.wb-openbtn:hover{background:var(--dsw-alias-bg-layer-1);color:var(--dsw-alias-label-primary)}',
-      '@media(max-width:700px){.wb-tabs{height:48px;padding:6px 8px}.wb-tab2{height:34px}.wb-filetree{width:248px}.wb-filetoolbar{padding-left:10px}.wb-sourcebtn{font-size:0}.wb-sourcebtn:after{content:\"源码\";font-size:12px}.wb-openmain{padding:0 8px}.wb-openmain span{display:none}.wb-markdown{padding-left:24px;padding-right:24px}.wb-markdown h1{font-size:26px}}',
+      '@media(max-width:700px){.wb-tabs{height:48px;padding:6px 8px}.wb-tab2{height:34px}.wb-filetree{width:248px}.wb-filetoolbar{padding-left:10px}.wb-sourcebtn{font-size:0}.wb-sourcebtn:after{content:"源码";font-size:12px}.wb-openmain{padding:0 8px}.wb-openmain span{display:none}.wb-markdown{padding-left:24px;padding-right:24px}.wb-markdown h1{font-size:26px}}',
     ].join('\
 '))
 
@@ -72,7 +72,7 @@
       return documentIcon(size || 16, kind)
     }
     const sorted = (items) => items.slice().sort((a, b) => ((a.type === 'directory' ? 0 : 1) - (b.type === 'directory' ? 0 : 1)) || String(a.name).localeCompare(String(b.name), undefined, { numeric: true, sensitivity: 'base' }))
-    const normalizePath = (value) => String(value || '').replace(/\\\\/g, '/').replace(/\\/+$/, '')
+    const normalizePath = (value) => String(value || '').replace(/\\/g, '/').replace(/\/+$/, '')
     const samePath = (a, b) => { const x = normalizePath(a); const y = normalizePath(b); return x === y || x.toLowerCase() === y.toLowerCase() }
     const baseName = (value) => { const parts = normalizePath(value).split('/').filter(Boolean); return parts.length ? parts[parts.length - 1] : '/' }
     const relativePath = (path, root) => { const p = normalizePath(path); const r = normalizePath(root); if (samePath(p, r)) return ''; if (p.toLowerCase().indexOf(r.toLowerCase() + '/') === 0) return p.slice(r.length + 1); return p }
@@ -121,15 +121,15 @@
     function tokenizeLine(line, language, lineKey) {
       if (!line) return [' ']
       const out = []
-      const pattern = /(\\/\\/.*$|\\/\\*.*?\\*\\/|\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|`(?:\\\\.|[^`\\\\])*`|\\b\\d+(?:\\.\\d+)?\\b|\\b[A-Za-z_$][\\w$]*\\b)/g
+      const pattern = /(\/\/.*$|\/\*.*?\*\/|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`|\b\d+(?:\.\d+)?\b|\b[A-Za-z_$][\w$]*\b)/g
       let cursor = 0; let match; let index = 0
       while ((match = pattern.exec(line)) !== null) {
         if (match.index > cursor) out.push(line.slice(cursor, match.index))
         const token = match[0]
         let className = ''
         if (token.indexOf('//') === 0 || token.indexOf('/*') === 0) className = 'wb-token-comment'
-        else if (token.charAt(0) === '\"' || token.charAt(0) === \"'\" || token.charAt(0) === '`') className = language === 'json' && line.slice(pattern.lastIndex).trim().charAt(0) === ':' ? 'wb-token-key' : 'wb-token-string'
-        else if (/^\\d/.test(token)) className = 'wb-token-number'
+        else if (token.charAt(0) === '"' || token.charAt(0) === "'" || token.charAt(0) === '`') className = language === 'json' && line.slice(pattern.lastIndex).trim().charAt(0) === ':' ? 'wb-token-key' : 'wb-token-string'
+        else if (/^\d/.test(token)) className = 'wb-token-number'
         else if (keywordList.indexOf(token) >= 0) className = 'wb-token-keyword'
         out.push(className ? e('span', { key: lineKey + ':' + index, className }, token) : token)
         cursor = pattern.lastIndex; index += 1
@@ -149,7 +149,7 @@
     }
     function inlineMarkdown(text, keyBase) {
       const nodes = []
-      const pattern = /(`[^`]+`|\\*\\*[^*]+\\*\\*|\\[[^\\]]+\\]\\([^)]+\\))/g
+      const pattern = /(`[^`]+`|\*\*[^*]+\*\*|\[[^\]]+\]\([^)]+\))/g
       let cursor = 0; let match; let index = 0
       while ((match = pattern.exec(text)) !== null) {
         if (match.index > cursor) nodes.push(text.slice(cursor, match.index))
@@ -168,8 +168,8 @@
       if (cursor < text.length) nodes.push(text.slice(cursor))
       return nodes
     }
-    const tableCells = (line) => line.trim().replace(/^\\|/, '').replace(/\\|$/, '').split('|').map((x) => x.trim())
-    const markdownSpecial = (line) => /^\\s*(```|#{1,6}\\s|[-*+]\\s|\\d+\\.\\s|>\\s|---+\\s*$)/.test(line)
+    const tableCells = (line) => line.trim().replace(/^\|/, '').replace(/\|$/, '').split('|').map((x) => x.trim())
+    const markdownSpecial = (line) => /^\s*(```|#{1,6}\s|[-*+]\s|\d+\.\s|>\s|---+\s*$)/.test(line)
     function MarkdownView(props) {
       const lines = String(props.content || '').split('\
 ')
@@ -178,40 +178,40 @@
       while (i < lines.length) {
         const line = lines[i]
         if (!line.trim()) { i += 1; continue }
-        if (/^\\s*```/.test(line)) {
+        if (/^\s*```/.test(line)) {
           const language = line.trim().slice(3).trim() || 'text'; const body = []; i += 1
-          while (i < lines.length && !/^\\s*```/.test(lines[i])) { body.push(lines[i]); i += 1 }
+          while (i < lines.length && !/^\s*```/.test(lines[i])) { body.push(lines[i]); i += 1 }
           if (i < lines.length) i += 1
           nodes.push(e('div', { key: 'code-' + i, className: 'wb-md-codeblock' }, e('div', { className: 'wb-md-codehead' }, language), e('pre', { className: 'wb-md-pre' }, body.join('\
 ')))); continue
         }
-        const heading = line.match(/^\\s*(#{1,6})\\s+(.+)$/)
+        const heading = line.match(/^\s*(#{1,6})\s+(.+)$/)
         if (heading) { const level = heading[1].length; nodes.push(e('h' + level, { key: 'h-' + i }, inlineMarkdown(heading[2], 'h' + i))); i += 1; continue }
-        if (line.indexOf('|') >= 0 && i + 1 < lines.length && /^\\s*\\|?\\s*:?-{3,}/.test(lines[i + 1])) {
+        if (line.indexOf('|') >= 0 && i + 1 < lines.length && /^\s*\|?\s*:?-{3,}/.test(lines[i + 1])) {
           const headers = tableCells(line); i += 2; const rows = []
           while (i < lines.length && lines[i].indexOf('|') >= 0 && lines[i].trim()) { rows.push(tableCells(lines[i])); i += 1 }
           const head = e('thead', null, e('tr', null, headers.map((cell, x) => e('th', { key: x }, inlineMarkdown(cell, 'th' + x)))))
           const body = e('tbody', null, rows.map((row, y) => e('tr', { key: y }, row.map((cell, x) => e('td', { key: x }, inlineMarkdown(cell, 'td' + y + ':' + x))))))
           nodes.push(e('div', { key: 'table-' + i, className: 'wb-md-tablewrap' }, e('table', { className: 'wb-md-table' }, head, body))); continue
         }
-        if (/^\\s*[-*+]\\s+/.test(line)) {
+        if (/^\s*[-*+]\s+/.test(line)) {
           const items = []
-          while (i < lines.length && /^\\s*[-*+]\\s+/.test(lines[i])) { items.push(lines[i].replace(/^\\s*[-*+]\\s+/, '')); i += 1 }
+          while (i < lines.length && /^\s*[-*+]\s+/.test(lines[i])) { items.push(lines[i].replace(/^\s*[-*+]\s+/, '')); i += 1 }
           nodes.push(e('ul', { key: 'ul-' + i }, items.map((item, x) => e('li', { key: x }, inlineMarkdown(item, 'ul' + i + ':' + x))))); continue
         }
-        if (/^\\s*\\d+\\.\\s+/.test(line)) {
+        if (/^\s*\d+\.\s+/.test(line)) {
           const items = []
-          while (i < lines.length && /^\\s*\\d+\\.\\s+/.test(lines[i])) { items.push(lines[i].replace(/^\\s*\\d+\\.\\s+/, '')); i += 1 }
+          while (i < lines.length && /^\s*\d+\.\s+/.test(lines[i])) { items.push(lines[i].replace(/^\s*\d+\.\s+/, '')); i += 1 }
           nodes.push(e('ol', { key: 'ol-' + i }, items.map((item, x) => e('li', { key: x }, inlineMarkdown(item, 'ol' + i + ':' + x))))); continue
         }
-        if (/^\\s*>\\s?/.test(line)) {
+        if (/^\s*>\s?/.test(line)) {
           const quote = []
-          while (i < lines.length && /^\\s*>\\s?/.test(lines[i])) { quote.push(lines[i].replace(/^\\s*>\\s?/, '')); i += 1 }
+          while (i < lines.length && /^\s*>\s?/.test(lines[i])) { quote.push(lines[i].replace(/^\s*>\s?/, '')); i += 1 }
           nodes.push(e('blockquote', { key: 'q-' + i }, inlineMarkdown(quote.join(' '), 'q' + i))); continue
         }
-        if (/^\\s*---+\\s*$/.test(line)) { nodes.push(e('hr', { key: 'hr-' + i })); i += 1; continue }
+        if (/^\s*---+\s*$/.test(line)) { nodes.push(e('hr', { key: 'hr-' + i })); i += 1; continue }
         const paragraph = [line.trim()]; i += 1
-        while (i < lines.length && lines[i].trim() && !markdownSpecial(lines[i]) && !(lines[i].indexOf('|') >= 0 && i + 1 < lines.length && /^\\s*\\|?\\s*:?-{3,}/.test(lines[i + 1]))) { paragraph.push(lines[i].trim()); i += 1 }
+        while (i < lines.length && lines[i].trim() && !markdownSpecial(lines[i]) && !(lines[i].indexOf('|') >= 0 && i + 1 < lines.length && /^\s*\|?\s*:?-{3,}/.test(lines[i + 1]))) { paragraph.push(lines[i].trim()); i += 1 }
         nodes.push(e('p', { key: 'p-' + i }, inlineMarkdown(paragraph.join(' '), 'p' + i)))
       }
       return e('article', { className: 'wb-markdown' }, nodes)
@@ -251,20 +251,20 @@
       for (let i = 0; i < text.length; i += 1) {
         const ch = text.charAt(i)
         if (quoted) {
-          if (ch === '\"' && text.charAt(i + 1) === '\"') { cell += '\"'; i += 1 }
-          else if (ch === '\"') quoted = false
+          if (ch === '"' && text.charAt(i + 1) === '"') { cell += '"'; i += 1 }
+          else if (ch === '"') quoted = false
           else cell += ch
-        } else if (ch === '\"') quoted = true
+        } else if (ch === '"') quoted = true
         else if (ch === delimiter) { row.push(cell); cell = '' }
         else if (ch === '\
-') { row.push(cell.replace(/\\r$/, '')); rows.push(row); row = []; cell = ''; if (rows.length >= 500) break }
+') { row.push(cell.replace(/\r$/, '')); rows.push(row); row = []; cell = ''; if (rows.length >= 500) break }
         else cell += ch
       }
-      if (cell || row.length) { row.push(cell.replace(/\\r$/, '')); rows.push(row) }
+      if (cell || row.length) { row.push(cell.replace(/\r$/, '')); rows.push(row) }
       return rows
     }
     function TableView(props) {
-      const rows = parseDelimited(String(props.content || ''), props.extension === 'tsv' ? '\\t' : ',')
+      const rows = parseDelimited(String(props.content || ''), props.extension === 'tsv' ? '\t' : ',')
       if (rows.length === 0) return e('div', { className: 'wb-hint' }, '空表格')
       const width = Math.min(60, rows.reduce((max, row) => Math.max(max, row.length), 0))
       const header = rows[0]
@@ -399,7 +399,7 @@
       const [index, setIndex] = React.useState(-1)
       const [reload, setReload] = React.useState(0)
       const current = index >= 0 ? history[index] : null
-      const label = (value) => value.replace(/^https?:\\/\\//, '')
+      const label = (value) => value.replace(/^https?:\/\//, '')
       const go = () => { let value = url.trim(); if (!value) return; if (!/^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(value)) value = 'http://' + value; const next = history.slice(0, index + 1).concat([value]); setHistory(next); setIndex(next.length - 1); setUrl(value); props.updateTab(props.id, { title: label(value) }) }
       const move = (next) => { if (next < 0 || next >= history.length) return; setIndex(next); setUrl(history[next]); props.updateTab(props.id, { title: label(history[next]) }) }
       const bar = e('div', { className: 'wb-bar' }, e('button', { className: 'wb-btn', disabled: index <= 0, onClick: () => move(index - 1) }, '←'), e('button', { className: 'wb-btn', disabled: index >= history.length - 1, onClick: () => move(index + 1) }, '→'), e('button', { className: 'wb-btn', disabled: current === null, onClick: () => setReload(reload + 1) }, '⟳'), e('input', { className: 'wb-url', value: url, placeholder: '输入 URL', onChange: (ev) => setUrl(ev.target.value), onKeyDown: (ev) => { if (ev.key === 'Enter') go() } }), e('button', { className: 'wb-btn', onClick: go }, '打开'))
@@ -416,8 +416,8 @@
       React.useEffect(() => { let live = true; host.call('term-init', { id: props.id }).then((r) => { if (!live) return; if (r && r.ok) { cursor.current = r.cursor; setText(r.text); setExited(!!r.exited) } else setError((r && r.error) || '终端初始化失败') }).catch((x) => { if (live) setError(String(x)) }); const stop = ctx.interval(() => host.call('term-poll', { id: props.id, cursor: cursor.current }).then((r) => { if (!live || !r || !r.ok) return; cursor.current = r.cursor; if (r.text) setText((old) => r.reset ? r.text : (old + r.text).slice(-200000)); setExited(!!r.exited) }).catch(() => {}), 800); return () => { live = false; stop() } }, [props.id])
       React.useEffect(() => { if (view.current) view.current.scrollTop = view.current.scrollHeight }, [text])
       const send = (data) => host.call('term-write', { id: props.id, data }).catch(() => {})
-      const run = () => { send(input + '\\r'); setInput('') }
-      return e('div', { className: 'wb-term' }, e('pre', { className: 'wb-termview', ref: view }, text || (error ? '' : '终端启动中…')), error ? e('div', { className: 'wb-error' }, error) : null, exited && !error ? e('div', { className: 'wb-hint' }, '进程已退出') : null, e('div', { className: 'wb-termbar' }, e('span', { className: 'wb-prompt' }, '>'), e('input', { className: 'wb-terminput', value: input, placeholder: '输入命令', onChange: (ev) => setInput(ev.target.value), onKeyDown: (ev) => { if (ev.key === 'Enter') run(); else if (ev.key === 'c' && ev.ctrlKey) send('\\x03') } }), e('button', { className: 'wb-btn', onClick: () => send('\\x03') }, '中断'), e('button', { className: 'wb-btn', onClick: run }, '执行')))
+      const run = () => { send(input + '\r'); setInput('') }
+      return e('div', { className: 'wb-term' }, e('pre', { className: 'wb-termview', ref: view }, text || (error ? '' : '终端启动中…')), error ? e('div', { className: 'wb-error' }, error) : null, exited && !error ? e('div', { className: 'wb-hint' }, '进程已退出') : null, e('div', { className: 'wb-termbar' }, e('span', { className: 'wb-prompt' }, '>'), e('input', { className: 'wb-terminput', value: input, placeholder: '输入命令', onChange: (ev) => setInput(ev.target.value), onKeyDown: (ev) => { if (ev.key === 'Enter') run(); else if (ev.key === 'c' && ev.ctrlKey) send('\x03') } }), e('button', { className: 'wb-btn', onClick: () => send('\x03') }, '中断'), e('button', { className: 'wb-btn', onClick: run }, '执行')))
     }
 
     function Panel() {
