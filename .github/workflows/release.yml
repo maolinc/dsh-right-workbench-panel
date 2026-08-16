@@ -1,0 +1,73 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*.*.*'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+      
+      - name: Create release package
+        run: |
+          mkdir -p dist
+          cp -r src package.json README.md LICENSE CHANGELOG.md dist/
+          cd dist
+          zip -r ../dsh-workbench-panel.zip .
+          cd ..
+      
+      - name: Create Release
+        uses: actions/create-release@v1
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          tag_name: ${{ github.ref }}
+          release_name: Release ${{ github.ref }}
+          body: |
+            ## DeepSeek Harness Workbench Panel ${{ github.ref }}
+            
+            ### 📦 安装
+            
+            #### 方法 1：下载 Release
+            1. 下载 `dsh-workbench-panel.zip`
+            2. 解压到 DSH 插件目录：
+               - Windows: `%USERPROFILE%\.dsh\plugins\workbench-panel\`
+               - macOS/Linux: `~/.dsh/plugins/workbench-panel/`
+            3. 重启 DSH
+            
+            #### 方法 2：Git Clone
+            ```bash
+            # Windows
+            cd %USERPROFILE%\.dsh\plugins\
+            git clone https://github.com/YOUR_USERNAME/dsh-workbench-panel.git workbench-panel
+            
+            # macOS/Linux
+            cd ~/.dsh/plugins/
+            git clone https://github.com/YOUR_USERNAME/dsh-workbench-panel.git workbench-panel
+            ```
+            
+            ### 📋 更新内容
+            查看 [CHANGELOG.md](CHANGELOG.md)
+            
+            ### 📖 文档
+            查看 [README.md](README.md)
+            
+            ### 🐛 问题反馈
+            https://github.com/YOUR_USERNAME/dsh-workbench-panel/issues
+          draft: false
+          prerelease: false
+      
+      - name: Upload Release Asset
+        uses: actions/upload-release-asset@v1
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          upload_url: ${{ steps.create_release.outputs.upload_url }}
+          asset_path: ./dsh-workbench-panel.zip
+          asset_name: dsh-workbench-panel.zip
+          asset_content_type: application/zip

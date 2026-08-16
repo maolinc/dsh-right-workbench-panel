@@ -1,0 +1,38 @@
+{
+  "name": "dsh-workbench-panel",
+  "version": "1.0.0",
+  "description": "Complete workbench panel for DeepSeek Harness with file browser, chat, browser, and terminal",
+  "main": "src/host.js",
+  "scripts": {
+    "build": "echo 'No build step required'",
+    "test": "echo 'Error: no test specified' && exit 1"
+  },
+  "keywords": [
+    "deepseek",
+    "harness",
+    "dsh",
+    "workbench",
+    "panel",
+    "file-browser",
+    "chat",
+    "terminal",
+    "browser"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dsh": {
+    "host": "./src/host.js",
+    "client": "./src/client.js"
+  },
+  "engines": {
+    "node": ">=16.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/YOUR_USERNAME/dsh-workbench-panel.git"
+  },
+  "bugs": {
+    "url": "https://github.com/YOUR_USERNAME/dsh-workbench-panel/issues"
+  },
+  "homepage": "https://github.com/YOUR_USERNAME/dsh-workbench-panel#readme"
+}
