@@ -1,38 +1,34 @@
-{
-  "name": "dsh-workbench-panel",
-  "version": "1.0.0",
-  "description": "Complete workbench panel for DeepSeek Harness with file browser, chat, browser, and terminal",
-  "main": "src/host.js",
-  "scripts": {
-    "build": "echo 'No build step required'",
-    "test": "echo 'Error: no test specified' && exit 1"
-  },
-  "keywords": [
-    "deepseek",
-    "harness",
-    "dsh",
-    "workbench",
-    "panel",
-    "file-browser",
-    "chat",
-    "terminal",
-    "browser"
-  ],
-  "author": "",
-  "license": "MIT",
-  "dsh": {
-    "host": "./src/host.js",
-    "client": "./src/client.js"
-  },
-  "engines": {
-    "node": ">=16.0.0"
-  },
-  "repository": {
-    "type": "git",
-    "url": "https://github.com/YOUR_USERNAME/dsh-workbench-panel.git"
-  },
-  "bugs": {
-    "url": "https://github.com/YOUR_USERNAME/dsh-workbench-panel/issues"
-  },
-  "homepage": "https://github.com/YOUR_USERNAME/dsh-workbench-panel#readme"
+﻿{
+    "name":  "dsh-workbench-panel",
+    "version":  "1.0.0",
+    "description":  "Complete dynamic Cordis Workbench Panel source for DeepSeek Harness",
+    "main":  "src/host.js",
+    "scripts":  {
+                    "build":  "echo \u0027No build step required\u0027",
+                    "test":  "echo \u0027Error: no test specified\u0027 \u0026\u0026 exit 1"
+                },
+    "keywords":  [
+                     "deepseek",
+                     "harness",
+                     "dsh",
+                     "workbench",
+                     "panel",
+                     "file-browser",
+                     "chat",
+                     "terminal",
+                     "browser"
+                 ],
+    "author":  "",
+    "license":  "MIT",
+    "engines":  {
+                    "node":  "\u003e=16.0.0"
+                },
+    "repository":  {
+                       "type":  "git",
+                       "url":  "https://github.com/maolinc/dsh-right-workbench-panel.git"
+                   },
+    "bugs":  {
+                 "url":  "https://github.com/maolinc/dsh-right-workbench-panel/issues"
+             },
+    "homepage":  "https://github.com/maolinc/dsh-right-workbench-panel#readme"
 }

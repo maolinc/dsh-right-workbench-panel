@@ -243,3 +243,4 @@ Client 端注册到以下 Slot：
 ---
 
 **享受使用！** 如果这个项目对你有帮助，请给个 ⭐️
+IMPORTANT: This repository contains the complete dynamic Cordis Package source. src/host.js and src/client.js are function bodies for cordis_define, not ordinary static Node entry modules.
